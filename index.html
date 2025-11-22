@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clip-Path Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-background"></div>
+
+    <div class="stage">
+        <div class="preview-container">
+            <div id="preview-element">
+            </div>
+            <canvas id="grid-canvas"></canvas>
+        </div>
+    </div>
+
+    <aside class="config-panel">
+        <div class="panel-header">
+            <h2>Clip Config</h2>
+            <div class="header-decoration">//</div>
+        </div>
+
+        <div class="panel-content">
+            <div class="mode-toggle">
+                <button class="mode-btn active" data-mode="corners">CORNERS</button>
+                <button class="mode-btn" data-mode="polygon">POLYGON</button>
+            </div>
+
+            <div class="instructions" id="instructions">
+                <p>Adjust corner clips using the controls →</p>
+            </div>
+
+            <div id="corner-controls" class="control-section">
+                <h3>Corner Clipping</h3>
+                <div class="corner-grid">
+                    <div class="corner-control">
+                        <div class="control-header">
+                            <label>Top-Left</label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="tl-invert" class="invert-checkbox">
+                                <span>Invert</span>
+                            </label>
+                        </div>
+                        <input type="range" id="tl-slider" min="0" max="100" value="0">
+                        <span class="value-display">0%</span>
+                        <div class="width-control" id="tl-width-control" style="display: none;">
+                            <label>Width</label>
+                            <input type="range" id="tl-width-slider" min="0" max="100" value="10">
+                            <span class="value-display">10%</span>
+                            <div class="edge-type-control">
+                                <label class="radio-label">
+                                    <input type="radio" name="tl-edge-type" value="hard" checked>
+                                    <span>Hard</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tl-edge-type" value="angled">
+                                    <span>Angled</span>
+                                </label>
+                            </div>
+                            <div class="angle-control" id="tl-angle-control" style="display: none;">
+                                <label>Angle</label>
+                                <input type="range" id="tl-angle-slider" min="0" max="90" value="45">
+                                <span class="value-display">45°</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="corner-control">
+                        <div class="control-header">
+                            <label>Top-Right</label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="tr-invert" class="invert-checkbox">
+                                <span>Invert</span>
+                            </label>
+                        </div>
+                        <input type="range" id="tr-slider" min="0" max="100" value="0">
+                        <span class="value-display">0%</span>
+                        <div class="width-control" id="tr-width-control" style="display: none;">
+                            <label>Width</label>
+                            <input type="range" id="tr-width-slider" min="0" max="100" value="10">
+                            <span class="value-display">10%</span>
+                            <div class="edge-type-control">
+                                <label class="radio-label">
+                                    <input type="radio" name="tr-edge-type" value="hard" checked>
+                                    <span>Hard</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tr-edge-type" value="angled">
+                                    <span>Angled</span>
+                                </label>
+                            </div>
+                            <div class="angle-control" id="tr-angle-control" style="display: none;">
+                                <label>Angle</label>
+                                <input type="range" id="tr-angle-slider" min="0" max="90" value="45">
+                                <span class="value-display">45°</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="corner-control">
+                        <div class="control-header">
+                            <label>Bottom-Right</label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="br-invert" class="invert-checkbox">
+                                <span>Invert</span>
+                            </label>
+                        </div>
+                        <input type="range" id="br-slider" min="0" max="100" value="0">
+                        <span class="value-display">0%</span>
+                        <div class="width-control" id="br-width-control" style="display: none;">
+                            <label>Width</label>
+                            <input type="range" id="br-width-slider" min="0" max="100" value="10">
+                            <span class="value-display">10%</span>
+                            <div class="edge-type-control">
+                                <label class="radio-label">
+                                    <input type="radio" name="br-edge-type" value="hard" checked>
+                                    <span>Hard</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="br-edge-type" value="angled">
+                                    <span>Angled</span>
+                                </label>
+                            </div>
+                            <div class="angle-control" id="br-angle-control" style="display: none;">
+                                <label>Angle</label>
+                                <input type="range" id="br-angle-slider" min="0" max="90" value="45">
+                                <span class="value-display">45°</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="corner-control">
+                        <div class="control-header">
+                            <label>Bottom-Left</label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="bl-invert" class="invert-checkbox">
+                                <span>Invert</span>
+                            </label>
+                        </div>
+                        <input type="range" id="bl-slider" min="0" max="100" value="0">
+                        <span class="value-display">0%</span>
+                        <div class="width-control" id="bl-width-control" style="display: none;">
+                            <label>Width</label>
+                            <input type="range" id="bl-width-slider" min="0" max="100" value="10">
+                            <span class="value-display">10%</span>
+                            <div class="edge-type-control">
+                                <label class="radio-label">
+                                    <input type="radio" name="bl-edge-type" value="hard" checked>
+                                    <span>Hard</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="bl-edge-type" value="angled">
+                                    <span>Angled</span>
+                                </label>
+                            </div>
+                            <div class="angle-control" id="bl-angle-control" style="display: none;">
+                                <label>Angle</label>
+                                <input type="range" id="bl-angle-slider" min="0" max="90" value="45">
+                                <span class="value-display">45°</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 2rem;">Trapezoid Cutouts</h3>
+                <div class="trapezoid-controls">
+                    <div class="corner-control">
+                        <label>Top Cutout</label>
+                        <input type="range" id="top-trap-slider" min="0" max="30" value="0">
+                        <span class="value-display">0%</span>
+                        <div class="width-control" id="top-trap-width-control" style="display: none;">
+                            <label>Width</label>
+                            <input type="range" id="top-trap-width-slider" min="10" max="50" value="30">
+                            <span class="value-display">30%</span>
+                        </div>
+                    </div>
+                    <div class="corner-control">
+                        <label>Bottom Cutout</label>
+                        <input type="range" id="bottom-trap-slider" min="0" max="30" value="0">
+                        <span class="value-display">0%</span>
+                        <div class="width-control" id="bottom-trap-width-control" style="display: none;">
+                            <label>Width</label>
+                            <input type="range" id="bottom-trap-width-slider" min="10" max="50" value="30">
+                            <span class="value-display">30%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 2rem;">Edge Smoothing</h3>
+                <div class="corner-control">
+                    <label>Smoothness</label>
+                    <input type="range" id="smoothness-slider" min="0" max="20" value="0">
+                    <span class="value-display">0</span>
+                </div>
+                <div class="corner-control">
+                    <label>Radius</label>
+                    <input type="range" id="radius-slider" min="0" max="20" value="0">
+                    <span class="value-display">0</span>
+                </div>
+            </div>
+
+            <div id="polygon-controls" class="control-section" style="display: none;">
+                <h3>Custom Shape</h3>
+                <div class="polygon-actions">
+                    <button id="clear-points">Clear</button>
+                    <button id="undo-point">Undo</button>
+                </div>
+                <div class="point-list" id="point-list"></div>
+                
+                <h3 style="margin-top: 2rem;">Edge Smoothing</h3>
+                <div class="corner-control">
+                    <label>Smoothness</label>
+                    <input type="range" id="smoothness-slider-polygon" min="0" max="20" value="0">
+                    <span class="value-display">0</span>
+                </div>
+                <div class="corner-control">
+                    <label>Radius</label>
+                    <input type="range" id="radius-slider-polygon" min="0" max="20" value="0">
+                    <span class="value-display">0</span>
+                </div>
+            </div>
+
+            <div class="css-output">
+                <h3>CSS Output</h3>
+                <div class="code-block">
+                    <code id="css-code">clip-path: none;</code>
+                </div>
+                <button id="copy-btn">Copy CSS</button>
+            </div>
+        </div>
+    </aside>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+
