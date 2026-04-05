@@ -17,27 +17,19 @@ export function initializeModeToggle() {
 function switchMode() {
     if (state.mode === 'corners') {
         dom.cornerControls.style.display = 'block';
-        dom.polygonControls.style.display = 'none';
+        dom.shapesControls.style.display = 'none';
         dom.instructions.innerHTML = '<p>Adjust corner clips using the controls →</p>';
+        dom.previewContainer.classList.remove('is-square');
         updateClipPath();
     } else {
         dom.cornerControls.style.display = 'none';
-        dom.polygonControls.style.display = 'block';
-        dom.instructions.innerHTML = '<p>Click on the preview to add points (snapped to grid). Click near the first point to close the shape.</p>';
-        state.polygonPoints = [];
-        updatePointList();
+        dom.shapesControls.style.display = 'block';
+        dom.instructions.innerHTML = '<p>Select a preset shape to begin customizing its edges.</p>';
+        dom.previewContainer.classList.add('is-square');
         updateClipPath();
     }
     drawGrid();
 }
 
-function updatePointList() {
-    if (state.polygonPoints.length === 0) {
-        dom.pointList.innerHTML = '<div class="point-item">No points yet. Click on the preview to add points.</div>';
-    } else {
-        dom.pointList.innerHTML = state.polygonPoints.map((p, i) => 
-            `<div class="point-item">Point ${i + 1}: ${p.x}% ${p.y}%</div>`
-        ).join('');
-    }
-}
+
 

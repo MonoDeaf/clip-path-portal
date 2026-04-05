@@ -2,6 +2,7 @@ export let dom = {};
 
 export function initializeDomElements() {
     dom = {
+        previewContainer: document.querySelector('.preview-container'),
         previewElement: document.getElementById('preview-element'),
         cssCodeElement: document.getElementById('css-code'),
         copyBtn: document.getElementById('copy-btn'),
@@ -12,7 +13,7 @@ export function initializeDomElements() {
 
         // Controls
         cornerControls: document.getElementById('corner-controls'),
-        polygonControls: document.getElementById('polygon-controls'),
+        shapesControls: document.getElementById('shapes-controls'),
 
         // Mode buttons
         modeButtons: document.querySelectorAll('.mode-btn'),
@@ -79,12 +80,23 @@ export function initializeDomElements() {
 
         // Smoothness controls
         smoothnessSlider: document.getElementById('smoothness-slider'),
-        smoothnessSliderPolygon: document.getElementById('smoothness-slider-polygon'),
+        smoothnessSliderShapes: document.getElementById('smoothness-slider-shapes'),
         radiusSlider: document.getElementById('radius-slider'),
-        radiusSliderPolygon: document.getElementById('radius-slider-polygon'),
+        radiusSliderShapes: document.getElementById('radius-slider-shapes'),
 
-        // Polygon controls
-        clearPointsBtn: document.getElementById('clear-points'),
-        undoPointBtn: document.getElementById('undo-point')
+        // Shape buttons
+        shapeButtons: document.querySelectorAll('.shape-btn'),
+
+        // Custom Path
+        customPathInput: document.getElementById('custom-path-input'),
+        pathViewboxInput: document.getElementById('path-viewbox-input'),
+
+        // Indentation
+        indentationSelector: document.getElementById('indentation-selector'),
+        indentDepthContainer: document.getElementById('indent-depth-container'),
+        indentDepthSlider: document.getElementById('indent-depth-slider'),
+        indentDepthLabel: document.getElementById('indent-depth-label'),
+        indentWidthSlider: document.getElementById('indent-width-slider'),
+        indentWidthLabel: document.getElementById('indent-width-label')
     };
 }

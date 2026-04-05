@@ -12,11 +12,19 @@ export function initializeCornerControls() {
     setupSmoothnessControls();
 }
 
+function updateSliderPercent(slider) {
+    const min = parseFloat(slider.min || 0);
+    const max = parseFloat(slider.max || 100);
+    const percent = ((slider.value - min) / (max - min)) * 100;
+    slider.parentElement.style.setProperty('--percent', `${percent}%`);
+}
+
 function setupCornerSliders() {
     Object.entries(dom.sliders).forEach(([corner, slider]) => {
         slider.addEventListener('input', (e) => {
             state.corners[corner] = parseInt(e.target.value);
             slider.nextElementSibling.textContent = `${e.target.value}%`;
+            updateSliderPercent(slider);
             updateClipPath();
         });
     });
@@ -37,6 +45,7 @@ function setupWidthSliders() {
         slider.addEventListener('input', (e) => {
             state.widths[corner] = parseInt(e.target.value);
             slider.nextElementSibling.textContent = `${e.target.value}%`;
+            updateSliderPercent(slider);
             updateClipPath();
         });
     });
@@ -60,6 +69,7 @@ function setupAngleSliders() {
         slider.addEventListener('input', (e) => {
             state.angles[corner] = parseInt(e.target.value);
             slider.nextElementSibling.textContent = `${e.target.value}°`;
+            updateSliderPercent(slider);
             updateClipPath();
         });
     });
@@ -70,6 +80,7 @@ function setupTrapezoidControls() {
         slider.addEventListener('input', (e) => {
             state.trapezoids[position] = parseInt(e.target.value);
             slider.nextElementSibling.textContent = `${e.target.value}%`;
+            updateSliderPercent(slider);
             dom.trapWidthControls[position].style.display = e.target.value > 0 ? 'block' : 'none';
             updateClipPath();
         });
@@ -79,24 +90,27 @@ function setupTrapezoidControls() {
         slider.addEventListener('input', (e) => {
             state.trapezoidWidths[position] = parseInt(e.target.value);
             slider.nextElementSibling.textContent = `${e.target.value}%`;
+            updateSliderPercent(slider);
             updateClipPath();
         });
     });
 }
 
 function setupSmoothnessControls() {
-    [dom.smoothnessSlider, dom.smoothnessSliderPolygon].forEach(slider => {
+    [dom.smoothnessSlider, dom.smoothnessSliderShapes].forEach(slider => {
         slider.addEventListener('input', (e) => {
             state.smoothness = parseInt(e.target.value);
             slider.nextElementSibling.textContent = e.target.value;
+            updateSliderPercent(slider);
             updateClipPath();
         });
     });
 
-    [dom.radiusSlider, dom.radiusSliderPolygon].forEach(slider => {
+    [dom.radiusSlider, dom.radiusSliderShapes].forEach(slider => {
         slider.addEventListener('input', (e) => {
             state.radius = parseInt(e.target.value);
             slider.nextElementSibling.textContent = e.target.value;
+            updateSliderPercent(slider);
             updateClipPath();
         });
     });
